@@ -223,39 +223,80 @@ async function loadNewsItem(el) {
   }
 }
 
-// ===== หน้าบุคลากร: จัดกลุ่มตาม department (ลำดับกลุ่มตามคนแรกที่เจอ) =====
+// ===== หน้าบุคลากร: 3 ชั้น =====
+// ชั้น 1: ผู้บริหาร (การ์ดใหญ่ตรงกลาง) + หัวหน้าฝ่าย (การ์ดแถวเดียว)
+// ชั้น 2: ข้าราชการครู (ชื่อ + กลุ่มสาระ)
+// ชั้น 3: ลูกจ้าง / บุคลากรทางการศึกษาอื่น (ชื่อ + ตำแหน่ง)
 async function initStaffPage(el) {
-  el.innerHTML = `<div class="staff-grid">${skeletons(4)}</div>`;
+  el.innerHTML = `<div class="leader-row">${skeletons(1)}</div><div class="leader-row">${skeletons(4)}</div>`;
   try {
     const { items } = await api('getStaff');
     if (!items.length) { el.innerHTML = '<p class="status">ยังไม่มีข้อมูลบุคลากร</p>'; return; }
-    const groups = new Map();
-    items.forEach(p => {
-      if (!groups.has(p.department)) groups.set(p.department, []);
-      groups.get(p.department).push(p);
-    });
-    el.innerHTML = [...groups].map(([dept, people]) => `
-      <div class="staff-group">
-        <h2 class="group-title">${esc(dept)} <span>${people.length} คน</span></h2>
-        <div class="staff-grid">${people.map(staffCard).join('')}</div>
-      </div>`).join('');
+    const by = lv => items.filter(p => p.level === lv);
+    const execs = by('ผู้บริหาร'), heads = by('หัวหน้าฝ่าย'), teachers = by('ครู'), others = by('บุคลากรอื่น');
+
+    let html = '';
+    if (execs.length || heads.length) {
+      html += `<div class="tier"><h2 class="group-title">ผู้บริหารและหัวหน้าฝ่าย</h2>
+        ${execs.length ? `<div class="leader-row exec">${execs.map(p => leaderCard(p)).join('')}</div>` : ''}
+        ${heads.length ? `<div class="leader-row">${heads.map(p => leaderCard(p)).join('')}</div>` : ''}
+      </div>`;
+    }
+    if (teachers.length) html += memberTier('ข้าราชการครู', teachers, p => p.department || p.position);
+    if (others.length) html += memberTier('ลูกจ้างและบุคลากรทางการศึกษาอื่น', others, p => p.position || p.department);
+    el.innerHTML = html;
+    fitNames(el);
   } catch (e) {
     el.innerHTML = `<p class="status">โหลดข้อมูลไม่สำเร็จ (${esc(e.message)})</p>`;
   }
 }
 
-function staffCard(p) {
-  const initial = esc(String(p.name).replace(/^(นาย|นางสาว|นาง|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.)\s*/, '').charAt(0));
+// แยกชื่อกับนามสกุลเป็น 2 ก้อน → ถ้าต้องขึ้นบรรทัดใหม่ (มือถือ) จะตัดตรงช่องว่างเท่านั้น ไม่หักกลางนามสกุล
+function nameHTML(name) {
+  const parts = String(name).trim().split(/\s+/);
+  if (parts.length < 2) return `<span class="nw">${esc(name)}</span>`;
+  return `<span class="nw">${esc(parts[0])}</span> <span class="nw">${esc(parts.slice(1).join(' '))}</span>`;
+}
+
+function nameInitial(name) {
+  return String(name).replace(/^(นาย|นางสาว|นาง|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.)\s*/, '').charAt(0);
+}
+
+function leaderCard(p, sub = p.position, cls = 'leader-card') {
+  const initial = esc(nameInitial(p.name));
   const photo = p.photoUrl
     ? `<img src="${esc(p.photoUrl)}" alt="${esc(p.name)}" loading="lazy" data-i="${initial}"
-         onerror="const s=document.createElement('span');s.className='avatar-fallback';s.textContent=this.dataset.i;this.replaceWith(s)">`
-    : `<span class="avatar-fallback" aria-hidden="true">${initial}</span>`;
+         onerror="const s=document.createElement('span');s.className='photo-fallback';s.textContent=this.dataset.i;this.replaceWith(s)">`
+    : `<span class="photo-fallback" aria-hidden="true">${initial}</span>`;
   return `
-    <div class="staff-card">
-      <div class="avatar">${photo}</div>
-      <h3>${esc(p.name)}</h3>
-      <p>${esc(p.position)}</p>
-    </div>`;
+    <figure class="${cls}">
+      <div class="photo">${photo}</div>
+      <figcaption>
+        <strong class="fit">${nameHTML(p.name)}</strong>
+        <span class="fit">${esc(sub)}</span>
+      </figcaption>
+    </figure>`;
+}
+
+function memberTier(title, people, sub) {
+  return `<div class="tier"><h2 class="group-title">${esc(title)} <span>${people.length} คน</span></h2>
+    <div class="member-grid">${people.map(p => leaderCard(p, sub(p), 'leader-card member-card')).join('')}</div></div>`;
+}
+
+// ชื่อยาวเกินช่อง → ลดขนาดตัวอักษรทีละนิด (เฉพาะจอกว้าง ส่วนมือถือยอมให้ขึ้น 2 บรรทัด)
+function fitNames(root) {
+  const run = () => root.querySelectorAll('.fit').forEach(el => {
+    el.style.fontSize = '';
+    if (!matchMedia('(min-width: 641px)').matches) return;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && size > 12) {
+      size -= 0.5;
+      el.style.fontSize = size + 'px';
+    }
+  });
+  run();
+  if (document.fonts) document.fonts.ready.then(run);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
 }
 
 // ===== หน้าดาวน์โหลด: ค้นหา + กรองหมวด =====

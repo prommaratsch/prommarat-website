@@ -182,18 +182,44 @@ footer a:hover { color: var(--yellow); }
 }
 
 /* ===== หน้าบุคลากร ===== */
-.staff-group + .staff-group { margin-top: 56px; }
-.group-title { color: var(--blue-900); font-size: 1.35rem; border-left: 5px solid var(--yellow); padding-left: 12px; margin-bottom: 20px; }
+.tier + .tier { margin-top: 64px; }
+.group-title { color: var(--blue-900); font-size: 1.35rem; border-left: 5px solid var(--yellow); padding-left: 12px; margin-bottom: 24px; }
 .group-title span { color: var(--muted); font-size: .9rem; font-weight: 400; margin-left: 8px; }
-.staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
-.staff-grid .skeleton { min-height: 240px; }
-.staff-card { text-align: center; padding: 24px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); transition: transform .25s var(--ease), box-shadow .25s; }
-.staff-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.avatar { width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 50%; overflow: hidden; background: var(--blue-50); border: 4px solid var(--yellow-soft); display: grid; place-items: center; }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
-.avatar-fallback { font-size: 2.4rem; font-weight: 600; color: var(--blue-800); }
-.staff-card h3 { font-size: 1rem; }
-.staff-card p { color: var(--muted); font-size: .88rem; }
+
+/* ชั้น 1: การ์ดรูปแนวตั้ง + แถบชื่อสีน้ำเงิน (แบบโปสเตอร์โรงเรียน) */
+.leader-row { display: grid; grid-template-columns: repeat(4, minmax(0, 270px)); justify-content: center; gap: 24px; }
+.leader-row + .leader-row { margin-top: 28px; }
+.leader-row.exec { grid-template-columns: minmax(0, 300px); }
+.leader-row .skeleton { min-height: 380px; }
+.leader-card { display: flex; flex-direction: column; margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--white); box-shadow: var(--shadow); transition: transform .25s var(--ease); }
+.leader-card:hover { transform: translateY(-4px); }
+.leader-card .photo { aspect-ratio: 4 / 5; background: linear-gradient(160deg, var(--blue-50), #dbe4ff); display: grid; place-items: center; overflow: hidden; }
+.leader-card .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.photo-fallback { font-size: 4rem; font-weight: 600; color: var(--blue-800); }
+.leader-card figcaption { flex: 1; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, var(--blue-900), var(--blue-800)); color: var(--white); padding: 14px 16px 16px; text-align: center; border-top: 4px solid var(--yellow); }
+.leader-card strong { display: block; font-weight: 600; font-size: 1.02rem; }
+.leader-card figcaption > span { display: block; color: #c7d2fe; font-size: .85rem; margin-top: 2px; }
+.leader-row.exec strong { font-size: 1.12rem; }
+@media (min-width: 641px) { .fit { white-space: nowrap; overflow: hidden; } }
+.nw { display: inline-block; white-space: nowrap; }
+@media (max-width: 1000px) { .leader-row { grid-template-columns: repeat(2, minmax(0, 270px)); } }
+@media (max-width: 640px) {
+  .leader-row { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .leader-row.exec { grid-template-columns: minmax(0, 220px); }
+  .leader-card figcaption { padding: 10px 8px 12px; }
+  .leader-card strong { font-size: .9rem; }
+  .leader-card figcaption > span { font-size: .75rem; }
+}
+
+/* ชั้น 2–3: การ์ดรูปขนาดเล็ก 5 ใบต่อแถว */
+.member-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.member-card figcaption { padding: 10px 10px 12px; border-top-width: 3px; }
+.member-card strong { font-size: .92rem; font-weight: 500; }
+.member-card figcaption > span { font-size: .78rem; }
+.member-card .photo-fallback { font-size: 3rem; }
+@media (max-width: 1100px) { .member-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .member-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .member-card strong { font-size: .85rem; } }
 
 /* ===== หน้าดาวน์โหลด ===== */
 .dl-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 24px; }
