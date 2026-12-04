@@ -222,3 +222,80 @@ async function loadNewsItem(el) {
     el.innerHTML = '<p class="status">ไม่พบข่าวนี้ หรือข่าวยังไม่เผยแพร่</p>';
   }
 }
+
+// ===== หน้าบุคลากร: จัดกลุ่มตาม department (ลำดับกลุ่มตามคนแรกที่เจอ) =====
+async function initStaffPage(el) {
+  el.innerHTML = `<div class="staff-grid">${skeletons(4)}</div>`;
+  try {
+    const { items } = await api('getStaff');
+    if (!items.length) { el.innerHTML = '<p class="status">ยังไม่มีข้อมูลบุคลากร</p>'; return; }
+    const groups = new Map();
+    items.forEach(p => {
+      if (!groups.has(p.department)) groups.set(p.department, []);
+      groups.get(p.department).push(p);
+    });
+    el.innerHTML = [...groups].map(([dept, people]) => `
+      <div class="staff-group">
+        <h2 class="group-title">${esc(dept)} <span>${people.length} คน</span></h2>
+        <div class="staff-grid">${people.map(staffCard).join('')}</div>
+      </div>`).join('');
+  } catch (e) {
+    el.innerHTML = `<p class="status">โหลดข้อมูลไม่สำเร็จ (${esc(e.message)})</p>`;
+  }
+}
+
+function staffCard(p) {
+  const initial = esc(String(p.name).replace(/^(นาย|นางสาว|นาง|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.)\s*/, '').charAt(0));
+  const photo = p.photoUrl
+    ? `<img src="${esc(p.photoUrl)}" alt="${esc(p.name)}" loading="lazy" data-i="${initial}"
+         onerror="const s=document.createElement('span');s.className='avatar-fallback';s.textContent=this.dataset.i;this.replaceWith(s)">`
+    : `<span class="avatar-fallback" aria-hidden="true">${initial}</span>`;
+  return `
+    <div class="staff-card">
+      <div class="avatar">${photo}</div>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.position)}</p>
+    </div>`;
+}
+
+// ===== หน้าดาวน์โหลด: ค้นหา + กรองหมวด =====
+async function initDownloadsPage(listEl, filterEl, searchEl) {
+  listEl.innerHTML = '<p class="status">กำลังโหลด...</p>';
+  let items = [];
+  const state = { category: '', q: '' };
+  try {
+    ({ items } = await api('getDownloads'));
+  } catch (e) {
+    listEl.innerHTML = `<p class="status">โหลดข้อมูลไม่สำเร็จ (${esc(e.message)})</p>`;
+    return;
+  }
+
+  const cats = ['ทั้งหมด', ...new Set(items.map(i => i.category))];
+  filterEl.innerHTML = cats.map((c, i) =>
+    `<button data-cat="${i ? esc(c) : ''}" class="${i ? '' : 'active'}" aria-pressed="${!i}">${esc(c)}</button>`).join('');
+  filterEl.addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    filterEl.querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', b === e.target);
+      b.setAttribute('aria-pressed', b === e.target);
+    });
+    state.category = e.target.dataset.cat;
+    render();
+  });
+  searchEl.addEventListener('input', () => { state.q = searchEl.value.trim().toLowerCase(); render(); });
+
+  function render() {
+    const rows = items.filter(i =>
+      (!state.category || i.category === state.category) &&
+      (!state.q || i.title.toLowerCase().includes(state.q)));
+    listEl.innerHTML = rows.length ? rows.map(i => `
+      <a class="dl-row" href="${esc(i.url)}" target="_blank" rel="noopener">
+        <span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
+        <span class="dl-text"><strong>${esc(i.title)}</strong><span class="tag">${esc(i.category)}</span></span>
+        <span class="dl-action">ดาวน์โหลด
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </span>
+      </a>`).join('') : '<p class="status">ไม่พบเอกสาร</p>';
+  }
+  render();
+}
