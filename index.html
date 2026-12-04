@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โรงเรียนวัดพรหมราช | prommarat.ac.th</title>
+  <meta name="description" content="เว็บไซต์ทางการของโรงเรียนวัดพรหมราช ข่าวประชาสัมพันธ์ กิจกรรม ประกาศ และข้อมูลการรับสมัครนักเรียน">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr-only" href="#main">ข้ามไปเนื้อหาหลัก</a>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="ตราโรงเรียนวัดพรหมราช">
+      <span><strong>โรงเรียนวัดพรหมราช</strong><small>[สังกัด / เขตพื้นที่]</small></span>
+    </a>
+    <button class="menu-btn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="main-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="main-nav" aria-label="เมนูหลัก">
+      <a href="index.html" class="active" aria-current="page">หน้าแรก</a>
+      <a href="news.html">ข่าวสาร</a>
+      <a href="#">เกี่ยวกับโรงเรียน</a>
+      <a href="#">บุคลากร</a>
+      <a href="#">ดาวน์โหลด</a>
+      <a href="#" class="login">ห้องครู</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== สไลด์โชว์ภาพกิจกรรม ===== -->
+<section class="slider" aria-roledescription="carousel" aria-label="ภาพกิจกรรมโรงเรียน" tabindex="0" style="padding:0">
+  <div class="slides" aria-live="off">
+    <!-- สไลด์ตั้งต้น: แสดงเมื่อยังไม่มีภาพใน Sheet (และเป็นข้อความที่ Google อ่านได้) -->
+    <div class="slide active" aria-roledescription="slide">
+      <img src="hero.jpg" alt="บรรยากาศโรงเรียนวัดพรหมราช" fetchpriority="high">
+      <div class="slide-caption"><div class="container">
+        <span class="eyebrow">ยินดีต้อนรับ</span>
+        <h1 style="color:#fff;font-size:clamp(1.8rem,5vw,3.2rem);margin:14px 0 8px">โรงเรียนวัดพรหมราช</h1>
+        <p>[คำขวัญ หรือ วิสัยทัศน์ของโรงเรียน 1–2 บรรทัด]</p>
+        <a class="btn btn-yellow" href="news.html">ดูข่าวล่าสุด →</a>
+      </div></div>
+    </div>
+  </div>
+  <div class="slider-controls"><div class="container">
+    <div class="dots" role="group" aria-label="เลือกสไลด์"></div>
+    <div class="ctrl-group">
+      <button class="ctrl" data-prev aria-label="สไลด์ก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="ctrl" data-pause aria-label="หยุดสไลด์"></button>
+      <button class="ctrl" data-next aria-label="สไลด์ถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div></div>
+  <div class="progress"></div>
+</section>
+
+<!-- ===== ทางลัด ===== -->
+<div class="quick">
+  <div class="container quick-grid">
+    <a href="news.html">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg></span>
+      <span><strong>ข่าวสาร</strong><small>ประกาศและกิจกรรม</small></span>
+    </a>
+    <a href="#">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+      <span><strong>รับสมัครนักเรียน</strong><small>สมัครออนไลน์</small></span>
+    </a>
+    <a href="#">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span><strong>ปฏิทินกิจกรรม</strong><small>วันสำคัญของโรงเรียน</small></span>
+    </a>
+    <a href="#">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+      <span><strong>ดาวน์โหลด</strong><small>เอกสารและแบบฟอร์ม</small></span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== ข่าวล่าสุด ===== -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="kicker">อัปเดตล่าสุด</span><h2>ข่าวประชาสัมพันธ์</h2></div>
+      <a class="link-more" href="news.html">ดูข่าวทั้งหมด →</a>
+    </div>
+    <div class="news-grid home-news" id="latest-news"></div>
+  </div>
+</section>
+
+<!-- ===== ตัวเลขโรงเรียน ===== -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="section-head reveal"><div><span class="kicker">รู้จักเรา</span><h2>โรงเรียนวัดพรหมราชในตัวเลข</h2></div></div>
+    <div class="stats reveal">
+      <div><strong>[00]</strong><span>ปีแห่งการก่อตั้ง</span></div>
+      <div><strong>[000]</strong><span>นักเรียน</span></div>
+      <div><strong>[00]</strong><span>ครูและบุคลากร</span></div>
+      <div><strong>[0]</strong><span>ระดับชั้นที่เปิดสอน</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ชวนสมัครเรียน ===== -->
+<section>
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>เปิดรับสมัครนักเรียนใหม่</h2>
+        <p>ปีการศึกษา [2570] สมัครออนไลน์ได้ที่นี่</p>
+      </div>
+      <a class="btn btn-yellow" href="#">สมัครเรียนออนไลน์ →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>โรงเรียนวัดพรหมราช</h3>
+        <p>[ที่อยู่โรงเรียน]</p>
+        <p>โทร [เบอร์โทร]</p>
+        <p>อีเมล prommaratsch@gmail.com</p>
+      </div>
+      <div>
+        <h3>เมนู</h3>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="#">เกี่ยวกับโรงเรียน</a>
+        <a href="#">บุคลากร</a>
+        <a href="#">ดาวน์โหลด</a>
+      </div>
+      <div>
+        <h3>ติดตามเรา</h3>
+        <a href="#">Facebook โรงเรียน</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> โรงเรียนวัดพรหมราช · prommarat.ac.th</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  initSlider(document.querySelector('.slider'));
+  loadLatestNews(document.getElementById('latest-news'));
+</script>
+</body>
+</html>

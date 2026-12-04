@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ข่าวสาร | โรงเรียนวัดพรหมราช</title>
+  <meta name="description" content="ข่าวประชาสัมพันธ์ กิจกรรม ประกาศ และจัดซื้อจัดจ้าง โรงเรียนวัดพรหมราช">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr-only" href="#main">ข้ามไปเนื้อหาหลัก</a>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="ตราโรงเรียนวัดพรหมราช">
+      <span><strong>โรงเรียนวัดพรหมราช</strong><small>[สังกัด / เขตพื้นที่]</small></span>
+    </a>
+    <button class="menu-btn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="main-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="main-nav" aria-label="เมนูหลัก">
+      <a href="index.html">หน้าแรก</a>
+      <a href="news.html" class="active" aria-current="page">ข่าวสาร</a>
+      <a href="#">เกี่ยวกับโรงเรียน</a>
+      <a href="#">บุคลากร</a>
+      <a href="#">ดาวน์โหลด</a>
+      <a href="#" class="login">ห้องครู</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="container"><h1>ข่าวสาร</h1><p>ข่าวประชาสัมพันธ์ กิจกรรม และประกาศจากโรงเรียน</p></div>
+  </div>
+  <section>
+    <div class="container">
+      <div class="filters" id="filters" role="group" aria-label="กรองตามหมวด"></div>
+      <div class="news-grid" id="news-list"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>โรงเรียนวัดพรหมราช</h3>
+        <p>[ที่อยู่โรงเรียน]</p>
+        <p>โทร [เบอร์โทร]</p>
+        <p>อีเมล prommaratsch@gmail.com</p>
+      </div>
+      <div>
+        <h3>เมนู</h3>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="#">เกี่ยวกับโรงเรียน</a>
+        <a href="#">บุคลากร</a>
+        <a href="#">ดาวน์โหลด</a>
+      </div>
+      <div>
+        <h3>ติดตามเรา</h3>
+        <a href="#">Facebook โรงเรียน</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> โรงเรียนวัดพรหมราช · prommarat.ac.th</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  initNewsPage(document.getElementById('news-list'), document.getElementById('filters'), document.getElementById('pager'));
+</script>
+</body>
+</html>
