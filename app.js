@@ -1,5 +1,5 @@
 // ===== ตั้งค่า: วาง URL /exec ของ Apps Script ตรงนี้ =====
-const API_URL = '1NTNmz2sLnHrIxIi3gHXjrkJ25zH_L2PI';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzueOFuAaZvYF-KGf0odn7p9HA6v8cZjFnKMf0q-SMMtB99PgA4y1Y_UrRsXIeQNk44AA/exec';
 const SLIDE_SECONDS = 6;   // เวลาต่อ 1 สไลด์
 
 // ===== เรียก API =====
