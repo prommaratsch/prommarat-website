@@ -1,5 +1,5 @@
 // ===== ตั้งค่า: วาง URL /exec ของ Apps Script ตรงนี้ =====
-const API_URL = 'https://script.google.com/macros/s/AKfycbzueOFuAaZvYF-KGf0odn7p9HA6v8cZjFnKMf0q-SMMtB99PgA4y1Y_UrRsXIeQNk44AA/exec';
+const API_URL = '1NTNmz2sLnHrIxIi3gHXjrkJ25zH_L2PI';
 const SLIDE_SECONDS = 6;   // เวลาต่อ 1 สไลด์
 
 // ===== เรียก API =====
@@ -51,6 +51,10 @@ const skeletons = n => Array.from({ length: n }, () => '<div class="skeleton"></
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // นับปีตั้งแต่ก่อตั้งให้อัตโนมัติ (ไม่ต้องแก้ทุกปี)
+  document.querySelectorAll('[data-since]').forEach(el => {
+    el.textContent = new Date().getFullYear() + 543 - Number(el.dataset.since);
+  });
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear() + 543;
 })();
