@@ -14,6 +14,17 @@ async function api(action, params = {}) {
   return data;
 }
 
+// POST สำหรับระบบล็อกอิน (ส่งเป็น text/plain เพื่อไม่ให้เบราว์เซอร์ติด CORS)
+async function apiPost(action, data = {}) {
+  if (!API_URL) throw new Error('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ config.js');
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, ...data }),
+  });
+  return res.json();   // { ok, error?, code? } — ให้หน้าที่เรียกจัดการเอง
+}
+
 // ===== ตัวช่วย =====
 // กันโค้ดแปลกปลอม: ครูพิมพ์ <script> มา ก็แสดงเป็นตัวหนังสือเฉย ๆ
 function esc(s) {

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ห้องครู | โรงเรียนวัดพรหมราช</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr-only" href="#main">ข้ามไปเนื้อหาหลัก</a>
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="ตราโรงเรียนวัดพรหมราช">
+      <span><strong>โรงเรียนวัดพรหมราช</strong><small>สพป.นครราชสีมา เขต 3</small></span>
+    </a>
+    <button class="menu-btn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="main-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="main-nav" aria-label="เมนูหลัก">
+      <a href="index.html">หน้าแรก</a>
+      <a href="news.html">ข่าวสาร</a>
+      <a href="about.html">เกี่ยวกับโรงเรียน</a>
+      <a href="staff.html">บุคลากร</a>
+      <a href="downloads.html">ดาวน์โหลด</a>
+      <a href="admin.html" class="login" aria-current="page">ห้องครู</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="admin-main">
+  <section>
+    <div class="container" id="app"><p class="status">กำลังโหลด...</p></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>โรงเรียนวัดพรหมราช</h3>
+        <p>46 หมู่ที่ 8 บ้านพรหมราช ต.ตูม อ.ปักธงชัย จ.นครราชสีมา 30150</p>
+        <p>โทร <a href="tel:0918359703" style="display:inline">091-835-9703</a></p>
+        <p>อีเมล prommaratsch@gmail.com</p>
+      </div>
+      <div>
+        <h3>เมนู</h3>
+        <a href="news.html">ข่าวสาร</a>
+        <a href="about.html">เกี่ยวกับโรงเรียน</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="downloads.html">ดาวน์โหลด</a>
+        <a href="calendar.html">ปฏิทินกิจกรรม</a>
+      </div>
+      <div>
+        <h3>ติดตามเรา</h3>
+        <a href="https://www.facebook.com/share/19z9FLWuvN/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook โรงเรียน</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> โรงเรียนวัดพรหมราช · prommarat.ac.th</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
