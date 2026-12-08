@@ -71,7 +71,7 @@
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
       <span><strong>รับสมัครนักเรียน</strong><small>สมัครออนไลน์</small></span>
     </a>
-    <a href="#">
+    <a href="calendar.html">
       <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
       <span><strong>ปฏิทินกิจกรรม</strong><small>วันสำคัญของโรงเรียน</small></span>
     </a>
@@ -90,6 +90,17 @@
       <a class="link-more" href="news.html">ดูข่าวทั้งหมด →</a>
     </div>
     <div class="news-grid home-news" id="latest-news"></div>
+  </div>
+</section>
+
+<!-- ===== กิจกรรมที่จะถึง ===== -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="kicker">ปฏิทินโรงเรียน</span><h2>กิจกรรมที่จะถึง</h2></div>
+      <a class="link-more" href="calendar.html">ดูปฏิทินทั้งหมด →</a>
+    </div>
+    <div id="upcoming"></div>
   </div>
 </section>
 
@@ -136,6 +147,7 @@
         <a href="about.html">เกี่ยวกับโรงเรียน</a>
         <a href="staff.html">บุคลากร</a>
         <a href="downloads.html">ดาวน์โหลด</a>
+        <a href="calendar.html">ปฏิทินกิจกรรม</a>
       </div>
       <div>
         <h3>ติดตามเรา</h3>
@@ -147,10 +159,12 @@
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
   initSlider(document.querySelector('.slider'));
   loadLatestNews(document.getElementById('latest-news'));
+  loadUpcoming(document.getElementById('upcoming'));
 </script>
 </body>
 </html>

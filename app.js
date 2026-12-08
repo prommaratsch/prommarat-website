@@ -1,9 +1,12 @@
-// ===== ตั้งค่า: วาง URL /exec ของ Apps Script ตรงนี้ =====
-const API_URL = 'https://script.google.com/macros/s/AKfycbzueOFuAaZvYF-KGf0odn7p9HA6v8cZjFnKMf0q-SMMtB99PgA4y1Y_UrRsXIeQNk44AA/exec';
+// ===== API_URL อยู่ในไฟล์ config.js (ตั้งครั้งเดียว ไม่ต้องแก้ไฟล์นี้) =====
+const API_URL = window.API_URL || '';
 const SLIDE_SECONDS = 6;   // เวลาต่อ 1 สไลด์
 
 // ===== เรียก API =====
 async function api(action, params = {}) {
+  if (!API_URL || !/^https:\/\/script\.google\.com\//.test(API_URL)) {
+    throw new Error('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ config.js');
+  }
   const qs = new URLSearchParams({ action, ...params });
   const res = await fetch(`${API_URL}?${qs}`);
   const data = await res.json();
@@ -343,4 +346,71 @@ async function initDownloadsPage(listEl, filterEl, searchEl) {
       </a>`).join('') : '<p class="status">ไม่พบเอกสาร</p>';
   }
   render();
+}
+
+// ===== ปฏิทินกิจกรรม =====
+const TH_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_DAYS = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const sameDay = (a, b) => a.toDateString() === b.toDateString();
+const hhmm = d => d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+
+function eventWhen(e) {
+  const s = new Date(e.start), en = new Date(e.end);
+  if (e.allDay) {
+    if (sameDay(s, en)) return 'ทั้งวัน';
+    return `${s.getDate()} ${TH_MONTHS[s.getMonth()].slice(0, 3)}. – ${en.getDate()} ${TH_MONTHS[en.getMonth()].slice(0, 3)}.`;
+  }
+  return sameDay(s, en) ? `${hhmm(s)} – ${hhmm(en)} น.` : `${s.getDate()}/${s.getMonth() + 1} ${hhmm(s)} – ${en.getDate()}/${en.getMonth() + 1} ${hhmm(en)} น.`;
+}
+
+function eventRow(e) {
+  const s = new Date(e.start), en = new Date(e.end);
+  const past = en < new Date(new Date().toDateString());
+  const days = sameDay(s, en) ? s.getDate() : `${s.getDate()}–${en.getDate()}`;
+  return `
+    <li class="event${past ? ' past' : ''}">
+      <div class="date-badge"><strong>${sameDay(s, en) || s.getMonth() === en.getMonth() ? days : s.getDate()}</strong><span>${TH_DAYS[s.getDay()]}</span></div>
+      <div class="event-body">
+        <h3>${esc(e.title)}</h3>
+        <p class="meta"><span>${eventWhen(e)}</span>${e.location ? `<span>สถานที่: ${esc(e.location)}</span>` : ''}</p>
+        ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ''}
+      </div>
+    </li>`;
+}
+
+// หน้าแรก: กิจกรรมที่จะถึง 3 รายการ
+async function loadUpcoming(el) {
+  el.innerHTML = skeletons(3);
+  try {
+    const { items } = await api('getEvents', { months: 3 });
+    const today = new Date(new Date().toDateString());
+    const next = items.filter(e => new Date(e.end) >= today).slice(0, 3);
+    el.innerHTML = next.length ? `<ul class="event-list">${next.map(eventRow).join('')}</ul>`
+      : '<p class="status">ยังไม่มีกิจกรรมในช่วงนี้</p>';
+  } catch (e) {
+    el.innerHTML = `<p class="status">โหลดกิจกรรมไม่สำเร็จ (${esc(e.message)})</p>`;
+  }
+}
+
+// หน้าปฏิทิน: จัดกลุ่มตามเดือน
+async function initCalendarPage(el) {
+  el.innerHTML = skeletons(3);
+  try {
+    const { items } = await api('getEvents', { months: 12 });
+    if (!items.length) { el.innerHTML = '<p class="status">ยังไม่มีกิจกรรมในปฏิทิน</p>'; return; }
+    const groups = new Map();
+    items.forEach(e => {
+      const d = new Date(e.start);
+      const k = `${TH_MONTHS[d.getMonth()]} ${d.getFullYear() + 543}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(e);
+    });
+    el.innerHTML = [...groups].map(([month, evs]) => `
+      <div class="month-group">
+        <h2 class="group-title">${month} <span>${evs.length} กิจกรรม</span></h2>
+        <ul class="event-list">${evs.map(eventRow).join('')}</ul>
+      </div>`).join('');
+  } catch (e) {
+    el.innerHTML = `<p class="status">โหลดปฏิทินไม่สำเร็จ (${esc(e.message)})</p>`;
+  }
 }

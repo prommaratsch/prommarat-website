@@ -295,3 +295,17 @@ html { scroll-padding-top: calc(var(--header-h) + 56px); }
 .today h3 { color: var(--blue-900); margin-bottom: 6px; }
 .villages { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .villages li { background: var(--blue-50); color: var(--blue-800); padding: 6px 14px; border-radius: 99px; font-size: .9rem; }
+
+/* ===== ปฏิทินกิจกรรม ===== */
+.month-group + .month-group { margin-top: 48px; }
+.event-list { list-style: none; display: grid; gap: 12px; }
+.event { display: flex; gap: 18px; align-items: flex-start; padding: 16px 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); }
+.event.past { opacity: .55; }
+.date-badge { flex: none; width: 64px; text-align: center; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.date-badge strong { display: block; background: var(--blue-800); color: var(--white); font-size: 1.25rem; font-weight: 700; padding: 6px 2px; line-height: 1.2; }
+.date-badge span { display: block; background: var(--yellow-soft); color: #92400e; font-size: .8rem; padding: 2px; }
+.event-body { min-width: 0; }
+.event-body h3 { font-size: 1.05rem; color: var(--blue-900); }
+.event-body .meta { flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; }
+.event-body .desc { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+#upcoming .skeleton { min-height: 90px; margin-bottom: 12px; }
